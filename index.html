@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Academic Homepage</title>
+
+  <!-- MathJax Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1c1e21;
+      --muted: #5a626a;
+      --accent: #0f4c81;
+      --border: #e5e7eb;
+      --tag-bg: #f3f4f6;
+      --abstract-bg: #f9fafb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --text: #e6e8eb;
+        --muted: #9aa1a9;
+        --accent: #6cb2eb;
+        --border: #262a30;
+        --tag-bg: #1e2228;
+        --abstract-bg: #181b20;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 5rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header / Bio */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bio h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.85rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .affiliation {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.1rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background-color: var(--tag-bg);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 2.25rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    /* Publications / Papers */
+    .item {
+      margin-bottom: 1.5rem;
+    }
+
+    .item-title {
+      font-weight: 600;
+      display: block;
+    }
+
+    .item-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .item-links {
+      margin-top: 0.35rem;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      margin-right: 0.35rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .badge:hover {
+      text-decoration: underline;
+    }
+
+    /* Collapsible Abstract */
+    details.abstract-details {
+      display: inline;
+    }
+
+    details.abstract-details summary {
+      list-style: none;
+    }
+
+    details.abstract-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.abstract-details[open] summary.badge {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .abstract-box {
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: var(--abstract-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* Compact list for talks/teaching */
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.clean-list li {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .date-col {
+      min-width: 85px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      header {
+        flex-direction: column-reverse;
+        gap: 1.25rem;
+      }
+      .avatar {
+        width: 96px;
+        height: 96px;
+      }
+      ul.clean-list li {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="bio">
+        <h1>Your Name</h1>
+        <p class="affiliation">
+          Position / Graduate Researcher<br>
+          Department &amp; Institution
+        </p>
+        <p>
+          I work on [your primary research area, e.g., derived algebraic geometry, higher category theory, and matrix factorizations]. 
+          Previously, I completed my [degree] at [Institution].
+        </p>
+        <div class="links">
+          <a href="mailto:you@institution.edu">Email</a>
+          <a href="cv.pdf">CV (PDF)</a>
+          <a href="https://arxiv.org">arXiv</a>
+          <a href="https://scholar.google.com">Google Scholar</a>
+          <a href="https://github.com/yourusername">GitHub</a>
+        </div>
+      </div>
+      <img class="avatar" src="photo.jpg" alt="Portrait photo" onerror="this.style.display='none'">
+    </header>
+
+    <section id="research">
+      <h2>Preprints &amp; Publications</h2>
+
+      <div class="item">
+        <span class="item-title">Hochschild–Kostant–Rosenberg Theorems for Quasi-Smooth Derived Stacks</span>
+        <span class="item-meta">with Coauthor Name &middot; Preprint, 2026</span>
+        <div class="item-links">
+          <a class="badge" href="#">arXiv:2606.00000</a>
+          <a class="badge" href="#">PDF</a>
+          <details class="abstract-details">
+            <summary class="badge">Abstract</summary>
+            <div class="abstract-box">
+              Let $X$ be a quasi-smooth derived Deligne–Mumford stack over a field $k$ of characteristic zero. We establish a functorial Hochschild–Kostant–Rosenberg isomorphism identifying the Hochschild homology $\mathrm{HH}_*(X/k)$ with the shifted differential forms on the inertia stack $IX$.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="item">
+        <span class="item-title">Another Paper Title with Inline Math $\mathrm{MF}(X, w)$</span>
+        <span class="item-meta">Journal Name, Vol. 12 (2025), pp. 101–140</span>
+        <div class="item-links">
+          <a class="badge" href="#">arXiv:2504.00000</a>
+          <a class="badge" href="#">DOI</a>
+          <details class="abstract-details">
+            <summary class="badge">Abstract</summary>
+            <div class="abstract-box">
+              We study relative matrix factorization categories $\mathrm{MF}(X, w)$ and compute their Chern character maps via derived deformation to the normal cone, recovering an orbifold Todd class correction under proper pushforwards.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <h2>Expository Notes &amp; Reports</h2>
+
+      <div class="item">
+        <span class="item-title">Lecture Notes or Research Report Title</span>
+        <span class="item-meta">Notes from seminar / semester project, 2026</span>
+        <div class="item-links">
+          <a class="badge" href="#">PDF</a>
+          <details class="abstract-details">
+            <summary class="badge">Summary</summary>
+            <div class="abstract-box">
+              Expository notes covering derived categories of coherent sheaves $D^b\mathrm{Coh}(X)$, singularity categories, and $\infty$-categorical enhancements.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="talks">
+      <h2>Selected Talks</h2>
+      <ul class="clean-list">
+        <li>
+          <span class="date-col">Oct 2026</span>
+          <span><strong>Talk Title</strong>, Seminar Name, Institution</span>
+        </li>
+        <li>
+          <span class="date-col">Jun 2026</span>
+          <span><strong>Conference Talk Title</strong>, Workshop / Conference Name</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Last updated December 2026 &middot; Office / Contact info
+    </footer>
+
+  </div>
+</body>
+</html>
